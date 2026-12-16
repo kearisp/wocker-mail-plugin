@@ -1,4 +1,4 @@
-import {FileSystem} from "@wocker/core";
+import {FileSystem} from "@wocker/helpers";
 import {Service, ServiceProps} from "./Service";
 
 

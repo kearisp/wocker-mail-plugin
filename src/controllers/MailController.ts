@@ -26,6 +26,7 @@ export class MailController {
     @Description("Creates a new mail service.")
     public async create(
         @Param("name")
+        @Description("Service name. If omitted or already in use, you will be prompted to enter a name.")
         name?: string,
         @Option("type", "t")
         @Description(`Service type. Choose between "${ProviderType.values().join("\", \"")}"`)
@@ -41,18 +42,13 @@ export class MailController {
     @Description("Upgrade email service configuration.")
     public async upgrade(
         @Param("name")
+        @Description("Name of the service to upgrade. Defaults to the configured default service.")
         name?: string,
-        @Option("type", {
-            type: "string",
-            alias: "t",
-            description: `Set service type ("${ProviderType.values().join("\", \"")}").`
-        })
+        @Option("type", "t")
+        @Description(`Set service type ("${ProviderType.values().join("\", \"")}").`)
         type?: ProviderType,
-        @Option("image", {
-            type: "string",
-            alias: "i",
-            description: "Specify custom Docker image."
-        })
+        @Option("image", "i")
+        @Description("Specify custom Docker image.")
         image?: string
     ): Promise<void> {
         await this.mailService.upgrade(name, type, image);
@@ -62,18 +58,13 @@ export class MailController {
     @Description("Destroys a Mail service by name, with optional confirmation flags.")
     public async destroy(
         @Param("name")
+        @Description("Name of the Mail service to destroy.")
         name: string,
-        @Option("force", {
-            type: "boolean",
-            alias: "f",
-            description: "Force destruction"
-        })
+        @Option("force", "f")
+        @Description("Force destruction")
         force?: boolean,
-        @Option("yes", {
-            type: "boolean",
-            alias: "y",
-            description: "Skip confirmation"
-        })
+        @Option("yes", "y")
+        @Description("Skip confirmation")
         yes?: boolean
     ): Promise<void> {
         await this.mailService.destroy(name, force, yes);
@@ -83,11 +74,10 @@ export class MailController {
     @Description("Starts a Mail service by name, with an option to restart it if it's already running.")
     public async start(
         @Param("name")
+        @Description("Name of the Mail service to start. Defaults to the configured default service; if none exists, you will be prompted to create one.")
         name?: string,
-        @Option("restart", {
-            type: "boolean",
-            alias: "r"
-        })
+        @Option("restart", "r")
+        @Description("Remove and recreate the service container if it already exists.")
         restart?: boolean
     ): Promise<void> {
         await this.mailService.start(name, restart);
@@ -97,6 +87,7 @@ export class MailController {
     @Description("Stops a running Mail service by its name. If no name is provided, stops the default service.")
     public async stop(
         @Param("name")
+        @Description("Name of the Mail service to stop. Defaults to the configured default service.")
         name?: string
     ): Promise<void> {
         await this.mailService.stop(name);
@@ -106,6 +97,7 @@ export class MailController {
     @Description("Sets a specified Mail service as the default or retrieves the current default service name if no service is specified.")
     public use(
         @Param("name")
+        @Description("Name of the service to set as default. Omit to show the current default service name.")
         name?: string
     ): string|void {
         return this.mailService.use(name);
