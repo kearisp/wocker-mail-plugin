@@ -1,4 +1,4 @@
-import {Image} from "@wocker/utils";
+import {Image} from "@wocker/helpers";
 import {ProviderType, ProviderTypeEnum} from "../types";
 
 

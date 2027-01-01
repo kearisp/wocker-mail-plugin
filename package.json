@@ -1,7 +1,7 @@
 {
     "name": "@wocker/mail-plugin",
     "type": "commonjs",
-    "version": "1.0.9",
+    "version": "1.0.10",
     "author": "Kris Papercut <krispcut@gmail.com>",
     "description": "Mail plugin for wocker",
     "license": "MIT",
@@ -28,9 +28,9 @@
     },
     "dependencies": {
         "@wocker/core": "^1.0.25",
-        "@wocker/utils": "^2.0.11",
-        "cli-table3": "^0.6.5",
-        "path": "^0.12.7"
+        "@wocker/helpers": "^1.2.0",
+        "@wocker/prompts": "^1.0.4",
+        "cli-table3": "^0.6.5"
     },
     "devDependencies": {
         "typescript": "^5.8.3"

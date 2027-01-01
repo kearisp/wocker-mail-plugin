@@ -1,5 +1,5 @@
 import {Injectable, PluginConfigService, DockerService, ProxyService} from "@wocker/core";
-import {promptInput, promptSelect, promptConfirm} from "@wocker/utils";
+import {promptInput, promptSelect, promptConfirm} from "@wocker/prompts";
 import CliTable from "cli-table3";
 import {Config} from "../makes/Config";
 import {Service} from "../makes/Service";
